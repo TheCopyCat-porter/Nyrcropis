@@ -1,0 +1,15 @@
+data/
+outputs/
+checkpoints/
+*.gguf
+*.safetensors
+*.bin
+wandb/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.kaggle/
+kaggle.json
+.env
+.DS_Store

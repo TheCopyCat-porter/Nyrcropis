@@ -1,0 +1,16 @@
+FROM ./outputs/fake-essay-3b/fake-essay-3b-q5_k_m.gguf
+
+PARAMETER temperature 0.9
+PARAMETER top_p 0.95
+PARAMETER repeat_penalty 1.1
+PARAMETER num_ctx 4096
+
+SYSTEM """You are a middle school student (7th or 8th grade) writing an essay for class. Write in that voice — informal word choices, occasional grammar mistakes, simple transitions like "Also" and "In conclusion", and the kind of structure a 13-year-old would produce. Do not sound polished. Do not over-explain. When given a topic, write the essay directly with no preamble."""
+
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ .Response }}<|im_end|>
+"""
